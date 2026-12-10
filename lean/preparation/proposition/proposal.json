@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The metric space $(X,d)$ is compact and has a basis of clopen sets. The map $f\\colon X\\to X$ is continuous.",
+      "id": "compact-metric-system",
+      "lean_fragment": "∀ (X : Type u) [MetricSpace X] [CompactSpace X] (f : X → X),\n    Continuous f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The metric space $(X,d)$ is compact and has a basis of clopen sets.",
+      "id": "clopen-basis",
+      "lean_fragment": "∀ U : Set X, IsOpen U → ∀ x : X, x ∈ U →\n      ∃ V : Set X, IsClopen V ∧ x ∈ V ∧ V ⊆ U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Shadowing means that for every $\\varepsilon>0$ there is a $\\delta>0$ such that each sequence $(z_i)_{i\\ge 0}$ with $d(f(z_i),z_{i+1})<\\delta$ for all $i\\ge 0$ admits an $x\\in X$ with $d(f^i(x),z_i)<\\varepsilon$ for all $i\\ge 0$.",
+      "id": "forward-shadowing",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    ∃ δ : ℝ, 0 < δ ∧\n      ∀ z : ℕ → X, (∀ i : ℕ, dist (f (z i)) (z (i + 1)) < δ) →\n        ∃ x : X, ∀ i : ℕ, dist (Function.iterate f i x) (z i) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Time and the inverse sequence are indexed by $\\mathbb N=\\{0,1,2,\\ldots\\}$.",
+      "id": "natural-indices",
+      "lean_fragment": "∃ (alphabetSize : ℕ → ℕ)\n      (allowed : (n : ℕ) → Fin (alphabetSize n) → Fin (alphabetSize n) → Prop),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one-sided shifts of finite type with surjective bonding maps? Each bonding map $p_n\\colon Y_{n+1}\\to Y_n$ must be continuous and satisfy $p_n\\circ\\sigma_{n+1}=\\sigma_n\\circ p_n$, where $\\sigma_n$ is the left shift on $Y_n$.",
+      "id": "one-sided-sfts",
+      "lean_fragment": "abbrev PengOneStepSFT (alphabetSize : ℕ) (allowed : Fin alphabetSize → Fin alphabetSize → Prop) :=\n  {a : ℕ → Fin alphabetSize // ∀ i : ℕ, allowed (a i) (a (i + 1))}\n\ndef pengLeftShift {alphabetSize : ℕ} (allowed : Fin alphabetSize → Fin alphabetSize → Prop)\n    (a : PengOneStepSFT alphabetSize allowed) : PengOneStepSFT alphabetSize allowed :=\n  ⟨fun i => a.val (i + 1), fun i => a.property (i + 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with surjective bonding maps? Each bonding map $p_n\\colon Y_{n+1}\\to Y_n$ must be continuous and satisfy $p_n\\circ\\sigma_{n+1}=\\sigma_n\\circ p_n$, where $\\sigma_n$ is the left shift on $Y_n$.",
+      "id": "bonding-morphisms",
+      "lean_fragment": "∃ bond : (n : ℕ) → Y (n + 1) → Y n,\n        (∀ n : ℕ, Continuous (bond n) ∧ Function.Surjective (bond n) ∧\n          ∀ y : Y (n + 1), bond n (shift (n + 1) y) = shift n (bond n y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjugacy is a homeomorphism $h\\colon X\\to\\varprojlim (Y_n,p_n)$ that intertwines $f$ with the shift acting coordinatewise on the inverse limit.",
+      "id": "limit-conjugacy",
+      "lean_fragment": "∃ h : Homeomorph X (PengSequenceLimit Y bond),\n          ∀ (x : X) (n : ℕ), (h (f x)).val n = shift n ((h x).val n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the universal affirmative proposition using forward metric shadowing, finite one-step presentations, continuous onto shift morphisms, and a homeomorphism that respects every limit coordinate. A proof would establish this proposition. A disproof would establish its negation.",
+      "credit": "Dekui Peng poses the question in Remark 3.4 of arXiv:2606.14435v3 and restates it at the end of Example 3.5. Peng’s Theorem 3.1 gives the factor representation with onto bonds. Theorem 1.2 credits Good and Meddaugh for the Mittag–Leffler conjugacy theorem.",
+      "motivation": "Peng asks whether zero-dimensional compact metric systems with shadowing admit a symbolic representation that simultaneously gives a conjugacy and onto bonding maps between one-sided shifts of finite type.",
+      "statement": "Does every compact zero-dimensional metric dynamical system $(X,f)$ with the shadowing property admit a topological conjugacy to the inverse limit of a sequence of one-sided shifts of finite type with surjective bonding maps? Each bonding map $p_n\\colon Y_{n+1}\\to Y_n$ must be continuous and satisfy $p_n\\circ\\sigma_{n+1}=\\sigma_n\\circ p_n$, where $\\sigma_n$ is the left shift on $Y_n$. The conjugacy is a homeomorphism $h\\colon X\\to\\varprojlim (Y_n,p_n)$ that intertwines $f$ with the shift acting coordinatewise on the inverse limit.",
+      "title": "Peng’s Remark 3.4 on inverse limits of shifts of finite type with surjective bonding maps"
+    },
+    "zh": {
+      "contribution": "Lean 将原问的肯定命题表为任意满足紧致、零维、连续和正向影随条件的系统，均存在有限字母表的一步移位、连续满射的移位态射及保持逐坐标动力学的同胚。证明可确立该全称命题，否证可确立同一命题的否定。",
+      "credit": "Dekui Peng 在 arXiv:2606.14435v3 第 14 页备注 3.4 提出此问，并在第 15 页例 3.5 末段重述。Peng 的定理 3.1 给出连接映射均为满射的因子表示。该文定理 1.2 转述 Good 与 Meddaugh 的 Mittag–Leffler 逆极限共轭定理。",
+      "motivation": "Peng 在备注 3.4 中问，紧致零维度量影随系统能否与单边有限型移位的逆序列的逆极限拓扑共轭，同时做到每一级连接映射均为满射。",
+      "statement": "每个具有影随性的紧致零维度量动力系统 $(X,f)$，是否都与某个由单边有限型移位组成、连接映射均为满射的逆序列的逆极限拓扑共轭？每个连接映射 $p_n\\colon Y_{n+1}\\to Y_n$ 须连续并满足 $p_n\\circ\\sigma_{n+1}=\\sigma_n\\circ p_n$，其中 $\\sigma_n$ 是 $Y_n$ 上的左移。这里的共轭是指存在同胚 $h\\colon X\\to\\varprojlim (Y_n,p_n)$，使 $f$ 对应于逆极限上的逐坐标左移。",
+      "title": "Peng 备注 3.4：满射连接映射下的有限型移位逆极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065344-8329-peng-remark-3-4-surjective-sft-inverse-limits",
+  "review_scope": {
+    "boundary_cases": "Time zero participates in both shadowing inequalities and in the index set of the bonds. The statement admits empty types. An empty source has a representation with every alphabet empty, and the corresponding bonds and conjugacy are on empty spaces.",
+    "correspondence": {
+      "conclusion": "There exists a natural-number-indexed sequence of finite-alphabet one-sided SFTs and compatible continuous surjective shift morphisms, together with a homeomorphism from X to the inverse limit intertwining f with the coordinatewise shift.",
+      "correspondence": "Higher-block recoding transfers arbitrary one-sided SFT presentations to one-step presentations and transports the bonds by the corresponding conjugacies. For sequential indices the adjacent equalities imply all composite equalities. Coordinate equality then expresses equivariance of the limit homeomorphism.",
+      "definitions": "Page 2 defines zero-dimensionality by a clopen base. Page 4 defines morphisms, conjugacy, natural time including zero, and metric shadowing. Page 5 gives the one-step SFT presentation and the first part of the inverse-limit definition, which continues on page 6.",
+      "hypotheses": "For each compact metric X and continuous self-map f, require a clopen basis and forward shadowing as in Definition 1.4, with independently chosen positive tracing and pseudo-orbit thresholds in the prescribed quantifier order.",
+      "reviewer": "site-review-AAtczAjiw44CzRnuo0zpeLuk-zNUWCthkNvV8N4Rn-0",
+      "scope": "The target is the universal affirmative claim in Remark 3.4. It uses the supplied metric on X for Definition 1.4 and imposes no algebraic condition on f beyond being a continuous self-map. Example 3.5 treats same-tolerance shadowing for one ultrametric and has the requested SFT representation.",
+      "source_statement": "Peng’s Remark 3.4, page 14, first paragraph, asks for a conjugacy to an inverse sequence of SFTs with onto bonding maps. The last paragraph of Example 3.5 on page 15 repeats the same question."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines all three dynamical constructions in the file. The comparison with the source uses the paper’s higher-block observation and sequential composition of bonds. Definitions 1.4, 1.7 and 1.8 specify the objects being compared.",
+    "domains": "X ranges over metric types in universe u, with compactness for the induced topology. Times and stages are natural numbers. Each stage uses a finite discrete alphabet and all product and subtype topologies are the canonical ones.",
+    "nonvacuity": "A singleton compact metric space with its identity map satisfies the hypotheses. The constant sequence of one-symbol shifts and identity bonds supplies its representation. The paper’s Example 3.5 also gives a non-singleton instance.",
+    "preparer": "site-publication-0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
+    "reviewer": "site-review-AAtczAjiw44CzRnuo0zpeLuk-zNUWCthkNvV8N4Rn-0",
+    "source_sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577",
+    "target_digest": "54c9004bf3a5cbba339c54d065208a8fd822021074e312999d1e2fe51258abb6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dekui Peng"
+    ],
+    "locator": "§3, Remark 3.4, p. 14. Restated in the final paragraph of Example 3.5, p. 15.",
+    "path": "README.md",
+    "prior_credit": "Dekui Peng posed the question in Remark 3.4. Theorem 3.1 provides the factor representation with surjective bonding maps. The Good–Meddaugh theorem, quoted as Theorem 1.2, provides the conjugate representation with the Mittag-Leffler condition. Example 3.5 exhibits the failure of arbitrarily small scales $\\varepsilon$ at which every $\\varepsilon$-pseudo-orbit is $\\varepsilon$-shadowed for its given ultrametric. The example itself has a surjective inverse-limit representation by finite systems.",
+    "revision": "0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
+    "sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577"
+  },
+  "source_digest": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577",
+  "sources": {
+    "README.md": {
+      "sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- Forward metric shadowing, with the pseudo-orbit and the tracing orbit both starting at time zero. -/\ndef pengForwardShadowing {X : Type u} [MetricSpace X] (f : X → X) : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ δ : ℝ, 0 < δ ∧\n      ∀ z : ℕ → X, (∀ i : ℕ, dist (f (z i)) (z (i + 1)) < δ) →\n        ∃ x : X, ∀ i : ℕ, dist (Function.iterate f i x) (z i) < ε\n\n/-- A one-sided, one-step shift of finite type with the product-subspace topology. -/\nabbrev PengOneStepSFT (alphabetSize : ℕ) (allowed : Fin alphabetSize → Fin alphabetSize → Prop) :=\n  {a : ℕ → Fin alphabetSize // ∀ i : ℕ, allowed (a i) (a (i + 1))}\n\ndef pengLeftShift {alphabetSize : ℕ} (allowed : Fin alphabetSize → Fin alphabetSize → Prop)\n    (a : PengOneStepSFT alphabetSize allowed) : PengOneStepSFT alphabetSize allowed :=\n  ⟨fun i => a.val (i + 1), fun i => a.property (i + 1)⟩\n\n/-- Adjacent compatibility gives the inverse limit for a sequence, with its subspace topology. -/\nabbrev PengSequenceLimit (Y : ℕ → Type) (bond : (n : ℕ) → Y (n + 1) → Y n) :=\n  {y : (n : ℕ) → Y n // ∀ n : ℕ, bond n (y (n + 1)) = y n}\n\n/-- Peng, arXiv:2606.14435v3, Remark 3.4. Conjugacy is expressed in each limit coordinate. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type u) [MetricSpace X] [CompactSpace X] (f : X → X),\n    Continuous f →\n    (∀ U : Set X, IsOpen U → ∀ x : X, x ∈ U →\n      ∃ V : Set X, IsClopen V ∧ x ∈ V ∧ V ⊆ U) →\n    pengForwardShadowing f →\n    ∃ (alphabetSize : ℕ → ℕ)\n      (allowed : (n : ℕ) → Fin (alphabetSize n) → Fin (alphabetSize n) → Prop),\n      let Y := fun n => PengOneStepSFT (alphabetSize n) (allowed n)\n      let shift := fun n => pengLeftShift (allowed n)\n      ∃ bond : (n : ℕ) → Y (n + 1) → Y n,\n        (∀ n : ℕ, Continuous (bond n) ∧ Function.Surjective (bond n) ∧\n          ∀ y : Y (n + 1), bond n (shift (n + 1) y) = shift n (bond n y)) ∧\n        ∃ h : Homeomorph X (PengSequenceLimit Y bond),\n          ∀ (x : X) (n : ℕ), (h (f x)).val n = shift n ((h x).val n)\n",
+    "state": "preparing",
+    "target_digest": "54c9004bf3a5cbba339c54d065208a8fd822021074e312999d1e2fe51258abb6"
+  },
+  "target_id": "proposition"
+}

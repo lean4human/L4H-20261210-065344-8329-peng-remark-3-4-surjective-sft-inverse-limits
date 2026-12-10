@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Compact metric types may be empty or finite. The maps f considered here include non-surjective continuous maps, as in the paper’s Example 3.5.",
+      "clause": "compact-metric-system",
+      "conclusion": "For every qualifying pair, the subsequent existential statement produces the entire symbolic inverse sequence and its conjugacy.",
+      "definitions": "MetricSpace provides the metric topology on X. CompactSpace supplies compactness for that topology, and the function has the same type for its domain and codomain.",
+      "dependencies": "The system and morphism conventions on page 4 and Definition 1.4 specify the compatibility between the metric and topology used by the Lean premises.",
+      "hypotheses": "Compactness and continuity are hypotheses on the original dynamical system. A clopen basis and forward shadowing are separate premises of the same implication.",
+      "nonvacuity": "The identity of a singleton gives a compact metric continuous self-map with the remaining premises satisfied.",
+      "quantifiers": "The universal quantifier ranges over metric types and self-maps before imposing the premises and seeking any symbolic witnesses.",
+      "scope_and_credit": "This is the source system in Peng’s Remark 3.4. Metric structure and zero-dimensionality are part of the scope of his conjugacy question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty open set there is no point to check. At isolated points a singleton is a valid witness because the metric topology is Hausdorff.",
+      "clause": "clopen-basis",
+      "conclusion": "This premise identifies the systems for which the universal target requires the SFT inverse-limit conjugacy.",
+      "definitions": "Each point of an open set has a clopen neighborhood lying within it. This is exactly the basis criterion for the family of clopen sets.",
+      "dependencies": "Page 2 states the clopen-base definition. Lean’s IsClopen expresses the same simultaneous openness and closedness.",
+      "hypotheses": "The pointwise clopen-basis property is required for the original metric topology and is assumed simultaneously with compactness, continuity, and shadowing.",
+      "nonvacuity": "Any finite discrete metric space has a clopen basis consisting of singleton neighborhoods, and the identity provides a shadowing system on it.",
+      "quantifiers": "For every open U and every x belonging to U, the clopen witness V may depend on the pair U and x.",
+      "scope_and_credit": "The premise follows Peng’s definition of zero-dimensionality for the spaces in Remark 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i equal to zero the tracing condition compares the initial point x to the initial pseudo-orbit term. On an empty X there is no sequence indexed by the naturals.",
+      "clause": "forward-shadowing",
+      "conclusion": "The tracing conclusion uses the same point x for all i in the given pseudo-orbit. This property supplies exactly the shadowing assumption of the outer target.",
+      "definitions": "The one-step error is the distance from f applied to z at time i to z at the next time. The tracing error compares the i-fold iterate to z at time i.",
+      "dependencies": "The Lean distance and iteration operations match the formulas of Definition 1.4 on page 4. The outer target invokes pengForwardShadowing f after the clopen premise.",
+      "hypotheses": "Both real thresholds are positive and both inequalities are strict. The target invokes this definition as a premise on f.",
+      "nonvacuity": "On a singleton, every infinite sequence is an exact orbit, so its tracing errors vanish for every positive tolerance.",
+      "quantifiers": "Every positive epsilon gets a positive delta chosen before the sequence. For each whole delta-pseudo-orbit there is one tracing point that works at every time.",
+      "scope_and_credit": "Definition 1.4 of Peng’s paper supplies the metric shadowing condition. The stronger same-scale property discussed in Example 3.5 is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time indices and the stage indices both start at zero. The first adjacent bond therefore has source stage one and target stage zero.",
+      "clause": "natural-indices",
+      "conclusion": "A bond between each consecutive pair determines all the earlier-stage maps by composition, yielding an inverse sequence of the required shape.",
+      "definitions": "Lean uses ℕ for the paper’s omega, and each adjacent bond connects the next stage to its predecessor.",
+      "dependencies": "Page 4 fixes the indexing convention. Definition 1.7 on page 5 specializes a directed inverse system to the natural-number order.",
+      "hypotheses": "Only forward time enters the shadowing hypothesis. The representation uses a sequence indexed by the naturals with their usual order.",
+      "nonvacuity": "A constant family is permitted and the one-symbol identity system supplies a concrete example even when all indices are included.",
+      "quantifiers": "Times range over all naturals in the tracing definition and the symbolic paths. The data assigning an alphabet and relation are chosen over the entire natural index set.",
+      "scope_and_credit": "The index choice is the sequential scope of Remark 3.4. The finite-subset indexing of Question 5.2 belongs to a separate construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-allowed relation gives a full shift. The permitted empty alphabet gives an empty stage and thus represents the empty case when used at every stage.",
+      "clause": "one-sided-sfts",
+      "conclusion": "The selected SFTs and left shifts are the stages of the existential representation. The left shift preserves the adjacent-pair condition by applying it one coordinate later.",
+      "definitions": "The stage is a subtype of the natural-indexed product of a finite discrete alphabet. Its allowed pairs constrain adjacent coordinates, and the left shift discards coordinate zero.",
+      "dependencies": "Page 5 defines the finite discrete product, its left shift, and the higher-block presentation. Products and subtypes carry their inherited topologies in the Lean definitions.",
+      "hypotheses": "Higher-block recoding of a finite forbidden-word presentation yields a one-step SFT. Relabeling the finite alphabet by Fin and transporting the maps along the recoding preserve the required properties.",
+      "nonvacuity": "A one-symbol alphabet with its single pair allowed gives a one-point SFT. A constant family of these stages meets all bonding requirements.",
+      "quantifiers": "A size and an allowed-pair relation are chosen for each stage. The defining relation holds at every adjacent position of each one-sided path.",
+      "scope_and_credit": "The one-step presentation follows Peng’s symbolic conventions. Example 3.5 explicitly names one-sided SFTs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Surjectivity concerns the complete one-sided paths in each target stage. It puts no surjectivity requirement on either left shift or the input self-map.",
+      "clause": "bonding-morphisms",
+      "conclusion": "Composition preserves continuity, surjectivity and equivariance, so the adjacent onto morphisms give onto bonds between all ordered pairs of stages.",
+      "definitions": "The morphism from stage n plus one to stage n is continuous and commutes with the two left shifts. Surjectivity makes it an onto morphism.",
+      "dependencies": "Definition 1.7 defines the required morphisms and composition law. The equations with shift at stage n plus one and stage n implement it pointwise.",
+      "hypotheses": "The original system’s shadowing is a premise. Existence of bonds satisfying all three properties is part of the conclusion.",
+      "nonvacuity": "Identity bonds on a constant singleton SFT satisfy all three conditions and the domain at each step is the stated later stage.",
+      "quantifiers": "A single family of bonds is chosen, and for every stage each target point has a preimage. The commutation equality holds for every point of the next stage.",
+      "scope_and_credit": "Onto bonds are expressly requested in Remark 3.4. Theorem 1.2 of Peng, attributing Good and Meddaugh, supplies a Mittag–Leffler conjugacy in the background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality includes coordinate zero. When the source is empty and every stage is empty, no compatible tuple exists and the unique empty homeomorphism has the required equivariance.",
+      "clause": "limit-conjugacy",
+      "conclusion": "Coordinate equality in the subtype expresses h composed with f equal to the induced shift composed with h. Homeomorph makes h a conjugacy.",
+      "definitions": "PengSequenceLimit is the subspace of the product cut out by the adjacent bonding equations. Bond equivariance keeps the tuple compatible after shifting.",
+      "dependencies": "The conjugacy convention on page 4 and Definition 1.8 on pages 5 and 6 fix the homeomorphism, product subspace, and induced coordinatewise dynamics.",
+      "hypotheses": "The target uses the selected family of continuous, onto, equivariant bonds. Adjacent compatibility is equivalent to all compatibility equations via composition.",
+      "nonvacuity": "A singleton and the constant inverse sequence of one-point shifts give a limit with one compatible tuple and the corresponding conjugacy.",
+      "quantifiers": "After choosing the stages and bonds there must exist one homeomorphism whose equivariance is valid for every input point and every coordinate.",
+      "scope_and_credit": "Peng’s Remark 3.4 asks for this conjugacy. His Theorem 3.1 gives a factor map from a corresponding limit, and Example 3.5 records the conjugacy for its specific system.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b37c509fbc9299e19c1e10514df8dccc946cb0d28d8542431b073566d4ed55e5",
+  "repository": "lean4human/L4H-20261210-065344-8329-peng-remark-3-4-surjective-sft-inverse-limits",
+  "reviewer_operation": "site-review-AAtczAjiw44CzRnuo0zpeLuk-zNUWCthkNvV8N4Rn-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions match Peng’s Remark 3.4 and the restatement in Example 3.5. Each hypothesis and each conclusion component is represented, including the paper’s zero-based time convention, Definition 1.4, one-sided SFTs, continuous onto shift morphisms, and the conjugacy defined through the inverse-limit coordinates. The two other questions in section 5 have distinct scopes. The cited results and the example supply the background credited in the proposal.",
+  "source_digest": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577",
+  "target_id": "proposition"
+}
