@@ -24,6 +24,30 @@
           "value": "肯定答案将加强紧致零维影随系统的符号表示，使每一级都成为下一级的满射因子，并在拓扑共轭意义下保留原系统的动力学。"
         }
       },
+      "review": {
+        "boundary_cases": "Time zero participates in both shadowing inequalities and in the index set of the bonds. The statement admits empty types. An empty source has a representation with every alphabet empty, and the corresponding bonds and conjugacy are on empty spaces.",
+        "correspondence": {
+          "conclusion": "There exists a natural-number-indexed sequence of finite-alphabet one-sided SFTs and compatible continuous surjective shift morphisms, together with a homeomorphism from X to the inverse limit intertwining f with the coordinatewise shift.",
+          "correspondence": "Higher-block recoding transfers arbitrary one-sided SFT presentations to one-step presentations and transports the bonds by the corresponding conjugacies. For sequential indices the adjacent equalities imply all composite equalities. Coordinate equality then expresses equivariance of the limit homeomorphism.",
+          "definitions": "Page 2 defines zero-dimensionality by a clopen base. Page 4 defines morphisms, conjugacy, natural time including zero, and metric shadowing. Page 5 gives the one-step SFT presentation and the first part of the inverse-limit definition, which continues on page 6.",
+          "hypotheses": "For each compact metric X and continuous self-map f, require a clopen basis and forward shadowing as in Definition 1.4, with independently chosen positive tracing and pseudo-orbit thresholds in the prescribed quantifier order.",
+          "reviewer": "site-review-AAtczAjiw44CzRnuo0zpeLuk-zNUWCthkNvV8N4Rn-0",
+          "scope": "The target is the universal affirmative claim in Remark 3.4. It uses the supplied metric on X for Definition 1.4 and imposes no algebraic condition on f beyond being a continuous self-map. Example 3.5 treats same-tolerance shadowing for one ultrametric and has the requested SFT representation.",
+          "source_statement": "Peng’s Remark 3.4, page 14, first paragraph, asks for a conjugacy to an inverse sequence of SFTs with onto bonding maps. The last paragraph of Example 3.5 on page 15 repeats the same question."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines all three dynamical constructions in the file. The comparison with the source uses the paper’s higher-block observation and sequential composition of bonds. Definitions 1.4, 1.7 and 1.8 specify the objects being compared.",
+        "domains": "X ranges over metric types in universe u, with compactness for the induced topology. Times and stages are natural numbers. Each stage uses a finite discrete alphabet and all product and subtype topologies are the canonical ones.",
+        "evidence": {
+          "audit_sha256": "4b2e45ddfb47eb5ab75b96735158b63083e21bcd27275fe88fb8343a52d92450",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b37c509fbc9299e19c1e10514df8dccc946cb0d28d8542431b073566d4ed55e5"
+        },
+        "nonvacuity": "A singleton compact metric space with its identity map satisfies the hypotheses. The constant sequence of one-symbol shifts and identity bonds supplies its representation. The paper’s Example 3.5 also gives a non-singleton instance.",
+        "preparer": "site-publication-0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
+        "reviewer": "site-review-AAtczAjiw44CzRnuo0zpeLuk-zNUWCthkNvV8N4Rn-0",
+        "source_sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577",
+        "target_digest": "54c9004bf3a5cbba339c54d065208a8fd822021074e312999d1e2fe51258abb6"
+      },
       "source": {
         "authors": [
           "Dekui Peng"
@@ -34,7 +58,7 @@
         "revision": "0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
         "sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54c9004bf3a5cbba339c54d065208a8fd822021074e312999d1e2fe51258abb6"
     }
   }
