@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065344-8329-peng-remark-3-4-surjective-sft-inverse-limits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every compact zero-dimensional metric dynamical system $(X,f)$ with the shadowing property admit a topological conjugacy to the inverse limit of a sequence of one-sided shifts of finite type with surjective bonding maps? Each bonding map $p_n\\colon Y_{n+1}\\to Y_n$ must be continuous and satisfy $p_n\\circ\\sigma_{n+1}=\\sigma_n\\circ p_n$, where $\\sigma_n$ is the left shift on $Y_n$. The conjugacy is a homeomorphism $h\\colon X\\to\\varprojlim (Y_n,p_n)$ that intertwines $f$ with the shift acting coordinatewise on the inverse limit.",
+          "title": "Peng’s Remark 3.4 on inverse limits of shifts of finite type with surjective bonding maps",
+          "value": "An affirmative answer would strengthen the symbolic representation of compact zero-dimensional shadowing systems by making every stage recoverable as an onto factor of the next stage, while preserving the original dynamics up to conjugacy."
+        },
+        "zh": {
+          "statement": "每个具有影随性的紧致零维度量动力系统 $(X,f)$，是否都与某个由单边有限型移位组成、连接映射均为满射的逆序列的逆极限拓扑共轭？每个连接映射 $p_n\\colon Y_{n+1}\\to Y_n$ 须连续并满足 $p_n\\circ\\sigma_{n+1}=\\sigma_n\\circ p_n$，其中 $\\sigma_n$ 是 $Y_n$ 上的左移。这里的共轭是指存在同胚 $h\\colon X\\to\\varprojlim (Y_n,p_n)$，使 $f$ 对应于逆极限上的逐坐标左移。",
+          "title": "Peng 备注 3.4：满射连接映射下的有限型移位逆极限",
+          "value": "肯定答案将加强紧致零维影随系统的符号表示，使每一级都成为下一级的满射因子，并在拓扑共轭意义下保留原系统的动力学。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dekui Peng"
+        ],
+        "locator": "§3, Remark 3.4, p. 14. Restated in the final paragraph of Example 3.5, p. 15.",
+        "path": "README.md",
+        "prior_credit": "Dekui Peng posed the question in Remark 3.4. Theorem 3.1 provides the factor representation with surjective bonding maps. The Good–Meddaugh theorem, quoted as Theorem 1.2, provides the conjugate representation with the Mittag-Leffler condition. Example 3.5 exhibits the failure of arbitrarily small scales $\\varepsilon$ at which every $\\varepsilon$-pseudo-orbit is $\\varepsilon$-shadowed for its given ultrametric. The example itself has a surjective inverse-limit representation by finite systems.",
+        "revision": "0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
+        "sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577"
+      },
+      "state": "preparing",
+      "target_digest": "54c9004bf3a5cbba339c54d065208a8fd822021074e312999d1e2fe51258abb6"
+    }
+  }
 }
