@@ -31,11 +31,11 @@
         "locator": "§3, Remark 3.4, p. 14. Restated in the final paragraph of Example 3.5, p. 15.",
         "path": "README.md",
         "prior_credit": "Dekui Peng posed the question in Remark 3.4. Theorem 3.1 provides the factor representation with surjective bonding maps. The Good–Meddaugh theorem, quoted as Theorem 1.2, provides the conjugate representation with the Mittag-Leffler condition. Example 3.5 exhibits the failure of arbitrarily small scales $\\varepsilon$ at which every $\\varepsilon$-pseudo-orbit is $\\varepsilon$-shadowed for its given ultrametric. The example itself has a surjective inverse-limit representation by finite systems.",
-        "revision": "0a0d256bcb5a3800e0d928027a9cdcb6cc49179c",
-        "sha256": "d1c3abd58d28e4248fccc4b20766e7818429c2b5c7723177631195c144c05577"
+        "revision": "2163f6e194c488e9555f5556e7f6279ace4cb80a",
+        "sha256": "484256feb0dad940bf0544e05817632858a87888b1a81e0d59e413b99804e79d"
       },
       "state": "preparing",
-      "target_digest": "54c9004bf3a5cbba339c54d065208a8fd822021074e312999d1e2fe51258abb6"
+      "target_digest": "ac7d2ed88f870c98fe272eb074cd030d89a3ec7d9991bcc160dc22a204406078"
     }
   }
 }
