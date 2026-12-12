@@ -7,7 +7,7 @@ def pengForwardShadowing {X : Type u} [MetricSpace X] (f : X → X) : Prop :=
   ∀ ε : ℝ, 0 < ε →
     ∃ δ : ℝ, 0 < δ ∧
       ∀ z : ℕ → X, (∀ i : ℕ, dist (f (z i)) (z (i + 1)) < δ) →
-        ∃ x : X, ∀ i : ℕ, dist (Function.iterate f i x) (z i) < ε
+        ∃ x : X, ∀ i : ℕ, dist (Nat.rec (motive := fun _ => X) x (fun _ y => f y) i) (z i) < ε
 
 /-- A one-sided, one-step shift of finite type with the product-subspace topology. -/
 abbrev PengOneStepSFT (alphabetSize : ℕ) (allowed : Fin alphabetSize → Fin alphabetSize → Prop) :=
