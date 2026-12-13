@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On the empty carrier, the local refinement condition is vacuous and compactness holds.",
+      "clause": "compact-zero-dimensional",
+      "conclusion": "For a system satisfying these and the other premises, the target asserts existence of a conjugate inverse-limit presentation.",
+      "definitions": "The compact-space instance uses the metric topology. The local refinement condition is equivalent to a basis of clopen sets.",
+      "dependencies": "MetricSpace, CompactSpace, IsOpen, IsClopen, and set inclusion use the same topology.",
+      "hypotheses": "Compactness and the clopen basis are prerequisites of the implication.",
+      "nonvacuity": "Finite discrete metric spaces satisfy both premises.",
+      "quantifiers": "The system carrier and metric are universally quantified. Every point x in every open U has a clopen neighborhood V contained in U.",
+      "scope_and_credit": "Matches the compact zero-dimensional metric class in Remark 3.4 and the clopen-basis convention preceding Theorem 1.2 in Peng.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant self-map on a nonempty finite discrete space is admissible even when its image is a proper subset.",
+      "clause": "continuous-self-map",
+      "conclusion": "The presentation must intertwine this same f with the inverse-limit dynamics.",
+      "definitions": "A dynamical system in Peng is a compact Hausdorff space with a continuous self-map. Metric spaces are Hausdorff.",
+      "dependencies": "Continuous uses the topology of the input metric space.",
+      "hypotheses": "Continuity is required of the given map f.",
+      "nonvacuity": "The identity on a singleton is a continuous example. On a finite discrete space a tolerance below the smallest positive distance forces exact orbits.",
+      "quantifiers": "For every self-map f of the chosen metric carrier, the implication assumes Continuous f.",
+      "scope_and_credit": "Matches Peng's definition on p. 4. Example 3.5 explicitly uses a non-surjective self-map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 the tracing comparison is between x and z₀. Equality with either tolerance falls outside the corresponding strict bound.",
+      "clause": "forward-metric-shadowing",
+      "conclusion": "Each tracing error is strictly less than ε at every forward time, including zero.",
+      "definitions": "The recurrence in Nat.rec starts at x and sends each value y to f y. Induction identifies the value at i with the i-fold iterate fⁱ(x).",
+      "dependencies": "The definition uses real order, metric distance and natural-number recursion. The previous manuscript commit's iterate expression is replaced at the tracing distance argument.",
+      "hypotheses": "Both tolerances are positive and every one-step pseudo-orbit error is strictly less than δ. The target assumes pengForwardShadowing f.",
+      "nonvacuity": "A genuine forward orbit from any point of a nonempty system is a δ-pseudo-orbit for each δ > 0.",
+      "quantifiers": "Every positive ε admits one positive δ that works for every δ-pseudo-orbit z. For each such z there is one x that traces every i in ℕ.",
+      "scope_and_credit": "Matches Peng, Definition 1.4, p. 4. The choice of δ may depend on ε, as required by Remark 3.4 and the discussion of the given ultrametric in Example 3.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the compatibility condition is bond 0 (y 1) = y 0. No predecessors are needed.",
+      "clause": "natural-indexing",
+      "conclusion": "The tracing and compatibility requirements include the initial time and the first pair of stages.",
+      "definitions": "The pseudo-orbits and symbols are functions on ℕ. The inverse-limit subtype takes a dependent product of stages indexed by ℕ.",
+      "dependencies": "Natural-number successors and dependent functions supply the sequence domains.",
+      "hypotheses": "Successors in the pseudo-orbit and inverse sequence are i + 1 and n + 1, respectively.",
+      "nonvacuity": "A constant sequence of singleton stages has a compatible family at all indices.",
+      "quantifiers": "Forward times, stage coordinates and adjacent compatibility conditions range over all of ℕ.",
+      "scope_and_credit": "Matches the convention for ω on p. 4 and the inverse-sequence definition on p. 5 of Peng.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A stage can be a singleton, or can be empty when there are no admissible sequences. A positive alphabet size does not force a nonempty stage.",
+      "clause": "one-sided-sft-stages",
+      "conclusion": "These witnesses give a one-sided SFT and its left shift at every stage. A higher-block presentation and relabeling by Fin turn any one-sided SFT in the source into such a witness.",
+      "definitions": "PengOneStepSFT is the subspace of one-sided sequences satisfying the adjacent relation at all positions. pengLeftShift drops the first symbol and preserves admissibility.",
+      "dependencies": "Finite discrete alphabet topology, the product topology on sequences, and the subtype topology give the stage topology. Higher-block recoding and its inverse are continuous sliding-window maps.",
+      "hypotheses": "The stage alphabet is finite and discrete. A relation on its pairs determines a finite set of forbidden pairs.",
+      "nonvacuity": "Fin 1 with its unique pair allowed gives a nonempty singleton shift.",
+      "quantifiers": "Existentially choose a finite alphabet size at each n and one relation on its adjacent symbol pairs at each n.",
+      "scope_and_credit": "Peng explicitly permits a higher-block presentation on p. 5. Conjugating all the stages and transporting the bonds preserves continuity, surjectivity, commutation and the inverse-limit conjugacy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first bond goes from stage 1 to stage 0. Surjectivity is required of bonds between stages, and is compatible with a stage shift that has a proper image.",
+      "clause": "surjective-equivariant-bonding",
+      "conclusion": "Composites give all nonadjacent bonds and retain continuity, surjectivity and commutation.",
+      "definitions": "The adjacent bonds go from stage n + 1 to stage n and commute with the left shifts in that order.",
+      "dependencies": "Continuous and Function.Surjective use the actual stage spaces and point sets. Function composition propagates all three conditions.",
+      "hypotheses": "Continuity, surjectivity, and commutation are jointly required of each bond in the conclusion.",
+      "nonvacuity": "Identity bonds on repeated stages are continuous, surjective and commute with the repeated shift.",
+      "quantifiers": "There exists one family of bonds. For every n the bond is continuous and every element of Y_n has a preimage in Y_(n+1). The commutation equation holds for every element of Y_(n+1).",
+      "scope_and_credit": "This is the explicit strengthening in Remark 3.4. Theorem 3.1 supplies surjective bonds for a factor presentation. Theorem 1.2 credits Good and Meddaugh with a conjugacy under the Mittag-Leffler condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stage makes the product and limit empty. If X is empty, all stages can be chosen empty and all adjacent maps then satisfy the required conditions.",
+      "clause": "inverse-limit",
+      "conclusion": "The homeomorphism codomain is the inverse limit with its product-subspace topology.",
+      "definitions": "PengSequenceLimit is a subtype of the product with adjacent compatibility. Induction on the gap between indices gives the full family of compatibility equations.",
+      "dependencies": "Dependent product and subtype topology implement Peng's subspace construction. Continuity of the coordinate shifts induces continuity on the limit.",
+      "hypotheses": "The adjacent bonds are those from the existential presentation. Their commutation with the shifts makes the coordinatewise action close on the subset.",
+      "nonvacuity": "The inverse limit of singleton stages has its single compatible tuple.",
+      "quantifiers": "A compatible point chooses y_n in Y_n for each n and satisfies every adjacent equation.",
+      "scope_and_credit": "Matches Peng, Definition 1.8, pp. 5–6, specialized to an inverse sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty carrier the conjugacy is the homeomorphism between empty spaces. When f is non-surjective, the conjugate limit action can also be non-surjective.",
+      "clause": "topological-conjugacy",
+      "conclusion": "The coordinate equations give h ∘ f = σ_limit ∘ h, as stated in both languages.",
+      "definitions": "Homeomorph supplies a bijection with continuous forward and inverse maps. Equality of all coordinates gives equality of the corresponding limit points.",
+      "dependencies": "Subtype and function extensionality identify pointwise coordinate equality with equality in the inverse limit.",
+      "hypotheses": "The comparison uses the same continuous input map and the shift at each stage, with the bonds ensuring compatibility.",
+      "nonvacuity": "The singleton identity system, repeated singleton shifts and their unique homeomorphism give a concrete instance of the conclusion.",
+      "quantifiers": "There exists one homeomorphism h. Its intertwining equation holds for every x in X and every stage n.",
+      "scope_and_credit": "Peng asks for conjugacy in Remark 3.4, p. 14, and restates the question at the close of Example 3.5, p. 15. Theorem 3.1's factor map has the opposite orientation and carries a weaker conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3e62185b4ca96953077456d198164b3095559a08b4e0ce50fb840160a853eb0",
+  "repository": "lean4human/L4H-20261210-065344-8329-peng-remark-3-4-surjective-sft-inverse-limits",
+  "reviewer_operation": "site-review-38ELkHqckJeceStlSrXxYINHKzixFgZPTerUV_1Lo-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of Peng's Remark 3.4 asks for exactly the compact zero-dimensional metric shadowing class and the conjugacy to a sequence of SFTs with surjective bonds. The paper's conventions on pp. 4–6 specify continuous self-maps, time starting at zero, strict metric shadowing, the one-sided shift and the product-subspace inverse limit. Adjacent equations imply all composite equations. Stagewise higher-block conjugacies transfer the bonds and induce a conjugacy of the limits. The source title, author, version, date and locators in the admin entry match the pinned paper. Example 3.5's final paragraph restates the question and reports a surjective presentation for that example, whose fixed ultrametric lacks arbitrarily small self-shadowing scales. Theorem 3.1 on p. 11 supplies a factor presentation, and Theorem 1.2 on p. 2 credits Good and Meddaugh with the Mittag-Leffler characterization. These roles agree with the source attribution and open-question classification.",
+  "source_digest": "484256feb0dad940bf0544e05817632858a87888b1a81e0d59e413b99804e79d",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "肯定答案将加强紧致零维影随系统的符号表示，使每一级都成为下一级的满射因子，并在拓扑共轭意义下保留原系统的动力学。"
         }
       },
+      "review": {
+        "boundary_cases": "A non-surjective continuous self-map remains in scope. If the input carrier is empty, repeated empty stages realize the empty limit. The shadowing inequalities are strict and the tracing condition includes time zero.",
+        "correspondence": {
+          "conclusion": "A single sequence of symbolic stages has continuous, surjective, shift-commuting bonds, and its inverse limit is topologically conjugate to the given system.",
+          "correspondence": "The current manuscript and target agree byte for byte with the two files at the pinned commit. The English and Chinese problem statements agree with their admin fields. The target agrees with admin.json's Lean statement. In the preceding manuscript commit's target, the iterate expression occupied the same tracing-distance argument now expressed by the time-zero recurrence.",
+          "definitions": "Peng's forward metric shadowing, one-sided finite-type shifts, sequential inverse limit and topological conjugacy correspond to pengForwardShadowing, PengOneStepSFT with pengLeftShift, PengSequenceLimit, and the coordinate equations for a Homeomorph.",
+          "hypotheses": "The target assumes a compact metric carrier, a continuous self-map, a clopen basis, and forward shadowing. The assumptions in admin.json and the manuscript's assumptions section agree.",
+          "reviewer": "site-review-38ELkHqckJeceStlSrXxYINHKzixFgZPTerUV_1Lo-w",
+          "scope": "The one-step presentation preserves the existential scope through stagewise higher-block recoding. Conjugacy is required of the full inverse limit. Surjectivity is required of every adjacent bond. Theorem 3.1, quoted Theorem 1.2 and Example 3.5 give context for the open question.",
+          "source_statement": "Peng, arXiv:2606.14435v3, §3, Remark 3.4, p. 14, first paragraph, and Example 3.5, p. 15, final paragraph. The registered form is an open question in dynamical systems from a research paper."
+        },
+        "dependencies": "Static review of Mathlib metric, product, subtype, continuity and homeomorphism interfaces and Lean's Nat.rec. Stage recoding and composition of adjacent bonds justify the representation choices. The cited theorems supply bibliographic and mathematical context.",
+        "domains": "X is a Lean universe-polymorphic type with a compact metric topology. Tolerances are real. Both index sets are ℕ starting at zero. Each alphabet is a finite discrete Fin type, and the stage and limit topologies are the respective product-subspace topologies.",
+        "evidence": {
+          "audit_sha256": "899674ff18a5503028f98a2793cfb8223852e6826ef06c9b8a376558ce37f35d",
+          "owner_pull_request": 2,
+          "proposal_sha256": "c3e62185b4ca96953077456d198164b3095559a08b4e0ce50fb840160a853eb0"
+        },
+        "nonvacuity": "A singleton identity system satisfies the assumptions and has the required repeated singleton presentation. Finite discrete systems also have shadowing because a sufficiently small positive δ forces every pseudo-orbit to be an orbit.",
+        "preparer": "site-publication-2163f6e194c488e9555f5556e7f6279ace4cb80a",
+        "reviewer": "site-review-38ELkHqckJeceStlSrXxYINHKzixFgZPTerUV_1Lo-w",
+        "source_sha256": "484256feb0dad940bf0544e05817632858a87888b1a81e0d59e413b99804e79d",
+        "target_digest": "ac7d2ed88f870c98fe272eb074cd030d89a3ec7d9991bcc160dc22a204406078"
+      },
       "source": {
         "authors": [
           "Dekui Peng"
@@ -34,7 +58,7 @@
         "revision": "2163f6e194c488e9555f5556e7f6279ace4cb80a",
         "sha256": "484256feb0dad940bf0544e05817632858a87888b1a81e0d59e413b99804e79d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac7d2ed88f870c98fe272eb074cd030d89a3ec7d9991bcc160dc22a204406078"
     }
   }
